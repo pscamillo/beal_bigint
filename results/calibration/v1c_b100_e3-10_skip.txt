@@ -1,0 +1,89 @@
+beal_bigint Phase 1 — Frente B (by C^z)
+  bound (A,B,C max) = 100, C in [2, 100], exp in [3, 10]
+  mode = V1-compat (A<=B<=bound, first cz), verify = skip-gmp
+  P1 = 2^61 - 31, P2 = 2^59 - 55, big-int teto = 2^128
+  M6 skip: A_max,B_max > 10000000 (use --exhaustive to disable)
+
+
+=== Confirmed hits (sorted, dedup) ===
+  2^3 + 2^3 = 2^4  gcd=2
+  2^4 + 2^4 = 2^5  gcd=2
+  2^5 + 2^5 = 2^6  gcd=2
+  2^6 + 2^6 = 2^7  gcd=2
+  2^6 + 4^3 = 2^7  gcd=2
+  2^7 + 2^7 = 2^8  gcd=2
+  2^8 + 2^8 = 2^9  gcd=2
+  2^8 + 4^4 = 2^9  gcd=2
+  2^9 + 2^9 = 2^10  gcd=2
+  2^9 + 8^3 = 2^10  gcd=2
+  3^3 + 6^3 = 3^5  gcd=3
+  3^6 + 18^3 = 3^8  gcd=3
+  4^3 + 4^3 = 2^7  gcd=2
+  4^4 + 4^4 = 2^9  gcd=2
+  4^7 + 4^7 = 8^5  gcd=4
+  4^10 + 4^10 = 8^7  gcd=4
+  4^10 + 16^5 = 8^7  gcd=4
+  4^10 + 32^4 = 8^7  gcd=4
+  7^3 + 7^4 = 14^3  gcd=7
+  7^4 + 7^3 = 14^3  gcd=7
+  7^6 + 7^7 = 98^3  gcd=7
+  7^7 + 7^6 = 98^3  gcd=7
+  7^7 + 49^3 = 98^3  gcd=7
+  8^3 + 8^3 = 2^10  gcd=2
+  8^5 + 8^5 = 4^8  gcd=4
+  8^5 + 32^3 = 4^8  gcd=4
+  8^8 + 8^8 = 32^5  gcd=8
+  8^8 + 16^6 = 32^5  gcd=8
+  8^8 + 64^4 = 32^5  gcd=8
+  8^9 + 8^9 = 16^7  gcd=8
+  9^3 + 18^3 = 3^8  gcd=3
+  15^4 + 15^5 = 30^4  gcd=15
+  15^5 + 15^4 = 30^4  gcd=15
+  16^5 + 16^5 = 8^7  gcd=8
+  16^5 + 32^4 = 8^7  gcd=8
+  16^6 + 16^6 = 32^5  gcd=16
+  16^6 + 64^4 = 32^5  gcd=16
+  17^4 + 34^4 = 17^5  gcd=17
+  19^4 + 38^3 = 57^3  gcd=19
+  26^3 + 26^4 = 78^3  gcd=26
+  26^4 + 26^3 = 78^3  gcd=26
+  28^3 + 84^3 = 28^4  gcd=28
+  31^5 + 31^6 = 62^5  gcd=31
+  31^6 + 31^5 = 62^5  gcd=31
+  32^3 + 32^3 = 4^8  gcd=4
+  32^4 + 32^4 = 8^7  gcd=8
+  32^7 + 32^7 = 16^9  gcd=16
+  33^5 + 66^5 = 33^6  gcd=33
+  34^5 + 51^4 = 85^4  gcd=17
+  64^4 + 64^4 = 32^5  gcd=32
+
+=== Summary ===
+  bound = 100, C in [2, 100], exp in [3, 10], mode = V1-compat, verify = skip-gmp
+  candidates from kernel: 89
+  confirmed (GMP):        89
+  unique (after filter):  50
+  false positives:        0
+  coprime hits (Beal!):   0
+  (C,z,x) skipped:        0
+  M6 extreme-A skipped:   0  ((C,z,x) with A_max > 10000000)
+  M6 extreme-B skipped:   0  (y-slots with B_max > 10000000)
+  wall time: 0.128 s
+  --- M3.9 timing breakdown ---
+    host setup (iroot, hash size, B_max):    0.00 s  (  1.6%)
+    gpu work   (memsets, kernels, syncs):    0.13 s  ( 98.4%)
+    host post  (gcd, verify_gmp, push):      0.00 s  (  0.0%)
+    sum: 0.13 s  (vs wall 0.13 s — diff = (C,z) overhead + skipped iters)
+  --- M5 per-kernel breakdown ---
+    build_hash:     0.03 s  total / 6336 launches  (avg 0.004 ms)
+    sweep_mega:     0.03 s  total / 6336 launches  (avg 0.005 ms)
+    kernel_sum:     0.06 s  (vs gpu_work 0.13 s — diff = memsets+memcpys+sync wait)
+
+  build_hash by A_max (where time goes):
+    A_max <10     :   0.01 s  ( 1545 launches, avg 0.005 ms)
+    A_max <100    :   0.01 s  ( 2657 launches, avg 0.004 ms)
+    A_max <1K     :   0.01 s  ( 2134 launches, avg 0.004 ms)
+
+  sweep_mega by B_max_global:
+    B_max <10     :   0.00 s  (  152 launches, avg 0.004 ms)
+    B_max <100    :   0.00 s  ( 1168 launches, avg 0.004 ms)
+    B_max <1K     :   0.02 s  ( 5016 launches, avg 0.005 ms)

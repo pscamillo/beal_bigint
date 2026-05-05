@@ -1,0 +1,12 @@
+bound,expmin,expmax,c_min,c_max,mode,verify_mode,wall_seconds,candidates,confirmed,unique_hits,fps,coprime_hits,date,gpu,result_file,notes
+1000,3,12,2,1000,raw,skip-gmp,29.713,829,829,829,0,0,2026-05-04 13:17,RTX5070,results/prod_b1000_e3-12.txt,Tier 1 production, M6 default 10M skip
+2000,3,12,2,2000,raw,skip-gmp,57.961,1031,1031,1031,0,0,2026-05-04 13:22,RTX5070,results/prod_b2000_e3-12.txt,Tier 2 production, M6 default 10M skip
+5000,3,15,2,5000,raw,skip-gmp,187.134,1646,1646,1646,0,0,2026-05-04 13:27,RTX5070,results/prod_b5000_e3-15.txt,Tier 3 expandido, M6 default 10M skip
+10000,3,15,2,10000,raw,skip-gmp,370.232,2096,2096,2096,0,0,2026-05-04 13:37,RTX5070,results/prod_b10000_e3-15.txt,Tier 4 production, M6 default 10M skip
+20000,3,15,2,20000,raw,skip-gmp,754.206,2719,2719,2719,0,0,2026-05-04 13:57,RTX5070,results/prod_b20000_e3-15.txt,Tier 5 production, M6 default 10M skip
+50000,3,15,2,50000,raw,skip-gmp,1625.286,3858,3858,3858,0,0,2026-05-04 14:30,RTX5070,results/prod_b50000_e3-15.txt,Tier 6 production, M6 default 10M skip
+5000,3,15,2,5000,raw,skip-gmp,14.537,695,695,695,0,0,2026-05-04 16:02,RTX5070,results/prod_b5000_e3-15.txt,
+5000,3,15,2,5000,raw,skip-gmp,188.160,951,1646,1646,0,0,2026-05-04 16:06,RTX5070,results/prod_b5000_e3-15.txt,
+5000,3,15,2,5000,raw,skip-gmp,16.647,713,713,713,0,0,2026-05-04 16:13,RTX5070,results/prod_b5000_e3-15.txt,
+5000,3,15,2,5000,raw,skip-gmp,198.656,1646,1646,1646,0,0,2026-05-04 16:17,RTX5070,results/prod_b5000_e3-15.txt,
+500000,3,15,2,500000,raw,skip-gmp,13376.887,8162,8162,8162,0,0,2026-05-04 20:09,RTX5070,results/prod_b500000_e3-15.txt,

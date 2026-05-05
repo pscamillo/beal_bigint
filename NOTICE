@@ -1,0 +1,31 @@
+beal_bigint
+Copyright 2026 pscamillo
+
+This product includes software developed by pscamillo and released under
+the Apache License, Version 2.0.
+
+----
+
+This work builds on prior approaches to empirical verification of Beal's
+conjecture. The author acknowledges the following prior work, none of
+which contributed source code to this implementation but which informed
+its design:
+
+- Bill Butler ("Durango Bill") for the by-C^z parametrization approach
+  documented at https://www.durangobill.com/BealsConjecture.html
+- Peter Norvig (2000) for early systematic search at https://norvig.com/beal.html
+- Witold Jarnicki and David Konerding for extended verification work
+- Dan Vanderkam, Noah Watkins, William Root, and notabs.org contributors
+  for prior published searches at varying scales
+
+GMP (the GNU Multiple Precision Arithmetic Library) is used at runtime
+for arbitrary-precision integer arithmetic in the verification path. GMP
+is licensed under LGPL/GPL and is not redistributed with this source.
+
+CUDA Runtime and toolkit are NVIDIA proprietary components used at build
+and runtime. They are not redistributed with this source.
+
+----
+
+This software was developed with the assistance of Anthropic's Claude
+as a pair-programming partner for design, debugging, and documentation.

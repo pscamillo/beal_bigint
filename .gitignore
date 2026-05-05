@@ -1,0 +1,30 @@
+# Compiled binary
+beal_bigint
+*.o
+*.so
+
+# Transient checkpoint state (recreated on each run, machine-specific)
+results/*.checkpoint
+results/*.checkpoint.hits
+
+# Build artifacts
+*.tar.gz
+build/
+
+# Editor / IDE
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.cache/
+
+# Python (oracle scripts)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+beal_bigint Phase 1 — Frente B (by C^z)
+  bound (A,B,C max) = 1000, C in [2, 1000], exp in [3, 12]
+  mode = RAW (no A,B cap), verify = skip-gmp
+  P1 = 2^61 - 31, P2 = 2^59 - 55, big-int teto = 2^128
+  M6 skip: DISABLED (--exhaustive: full coverage, slower)
+  ledger:     results/coverage_ledger.csv
+
+[progress] C=155/1000 (15.3%) z=11  candidates=383 confirmed=383 coprime=0  elapsed=30.2s
